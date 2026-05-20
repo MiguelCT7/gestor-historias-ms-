@@ -1,0 +1,113 @@
+### Variables
+@base = http://127.0.0.1:8000
+
+###############################################
+# SPRINTS
+###############################################
+
+### Obtener todos los sprints
+GET {{base}}/sprints
+Content-Type: application/json
+
+###
+
+### Obtener un sprint por ID
+GET {{base}}/sprints/1
+Content-Type: application/json
+
+###
+
+### Crear un sprint
+POST {{base}}/sprints
+Content-Type: application/json
+
+{
+    "nombre": "Sprint 1",
+    "fecha_inicio": "2025-06-01",
+    "fecha_fin": "2025-06-14"
+}
+
+###
+
+### Actualizar un sprint
+PUT {{base}}/sprints/1
+Content-Type: application/json
+
+{
+    "nombre": "Sprint 1 - Actualizado",
+    "fecha_inicio": "2025-06-01",
+    "fecha_fin": "2025-06-21"
+}
+
+###
+
+### Eliminar un sprint
+DELETE {{base}}/sprints/1
+Content-Type: application/json
+
+###############################################
+# HISTORIAS DE USUARIO
+###############################################
+
+### Obtener todas las historias
+GET {{base}}/historias
+Content-Type: application/json
+
+###
+
+### Obtener una historia por ID
+GET {{base}}/historias/1
+Content-Type: application/json
+
+###
+
+### Obtener historias de un sprint
+GET {{base}}/sprints/1/historias
+Content-Type: application/json
+
+###
+
+### Crear una historia
+POST {{base}}/historias
+Content-Type: application/json
+
+{
+    "titulo": "Como usuario quiero registrarme",
+    "descripcion": "El sistema debe permitir al usuario crear una cuenta nueva con sus datos básicos.",
+    "responsable": "Ana López",
+    "estado": "nueva",
+    "puntos": 5,
+    "fecha_creacion": "2025-06-01",
+    "sprint_id": 1
+}
+
+###
+
+### Actualizar una historia
+PUT {{base}}/historias/1
+Content-Type: application/json
+
+{
+    "estado": "activa",
+    "puntos": 8
+}
+
+###
+
+### Eliminar una historia
+DELETE {{base}}/historias/1
+Content-Type: application/json
+
+###############################################
+# INFORMES
+###############################################
+
+### Informe de un sprint específico
+GET {{base}}/informes/sprints/1
+Content-Type: application/json
+
+###
+
+### Informe por responsable (general)
+GET {{base}}/informes/responsables
+Content-Type: application/json
