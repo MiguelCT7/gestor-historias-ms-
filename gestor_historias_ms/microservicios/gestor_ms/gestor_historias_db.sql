@@ -1,7 +1,7 @@
 CREATE DATABASE IF NOT EXISTS gestor_historias_db;
 USE gestor_historias_db;
 
--- Tabla de Sprints
+
 CREATE TABLE sprints (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
@@ -11,7 +11,7 @@ CREATE TABLE sprints (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
--- Tabla de Historias de Usuario
+
 CREATE TABLE historias (
     id INT AUTO_INCREMENT PRIMARY KEY,
     titulo VARCHAR(150) NOT NULL,
