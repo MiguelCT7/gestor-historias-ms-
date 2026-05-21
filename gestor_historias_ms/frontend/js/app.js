@@ -42,7 +42,7 @@ async function renderSprints() {
 
             <td>
 
-                <button onclick="deleteSprint(${s.id})">
+                <button class="btn-danger" onclick="deleteSprint(${s.id})">
 
                     Eliminar
 
@@ -56,7 +56,7 @@ async function renderSprints() {
 
     app.innerHTML = `
 
-        <section>
+        <section class="card">
 
             <h2>Sprints</h2>
 
@@ -81,7 +81,7 @@ async function renderSprints() {
                     required
                 />
 
-                <button type="submit">
+                <button class="btn-primary" type="submit">
 
                     Agregar Sprint
 
@@ -202,7 +202,7 @@ async function renderHistorias() {
 
                 </select>
 
-                <button onclick="deleteHistoria(${h.id})">
+                <button class="btn-danger" onclick="deleteHistoria(${h.id})">
 
                     Eliminar
 
@@ -222,7 +222,7 @@ async function renderHistorias() {
 
     app.innerHTML = `
 
-        <section>
+        <section class="card">
 
             <h2>Historias de Usuario</h2>
 
@@ -268,7 +268,7 @@ async function renderHistorias() {
 
                 </select>
 
-                <button type="submit">
+                <button class="btn-primary" type="submit">
 
                     Agregar Historia
 
@@ -400,7 +400,7 @@ async function renderInformes() {
 
     app.innerHTML = `
 
-        <section>
+        <section class="card">
 
             <h2>Informes</h2>
 
@@ -486,7 +486,7 @@ async function renderInformes() {
 
                 </select>
 
-                <button onclick="loadSprintReport()">
+                <button class="btn-primary" onclick="loadSprintReport()">
 
                     Ver informe
 
@@ -511,49 +511,53 @@ async function loadSprintReport() {
 
     div.innerHTML = `
 
-        <h4>
+        <div class="card">
 
-            ${r.sprint.nombre}
+            <h4>
 
-            (${r.sprint.fecha_inicio} → ${r.sprint.fecha_fin})
+                ${r.sprint.nombre}
 
-        </h4>
+                (${r.sprint.fecha_inicio} → ${r.sprint.fecha_fin})
 
-        <p>
+            </h4>
 
-            Total historias:
-            <strong>${r.total_historias}</strong>
+            <p>
 
-            |
+                Total historias:
+                <strong>${r.total_historias}</strong>
 
-            Puntos:
-            <strong>${r.total_puntos}</strong>
+                |
 
-        </p>
+                Puntos:
+                <strong>${r.total_puntos}</strong>
 
-        <p>
+            </p>
 
-            Finalizadas:
-            <strong>${r.finalizadas}</strong>
+            <p>
 
-            (${r.puntos_finalizados} pts)
+                Finalizadas:
+                <strong>${r.finalizadas}</strong>
 
-            |
+                (${r.puntos_finalizados} pts)
 
-            Activas:
-            <strong>${r.activas}</strong>
+                |
 
-            |
+                Activas:
+                <strong>${r.activas}</strong>
 
-            Nuevas:
-            <strong>${r.nuevas}</strong>
+                |
 
-            |
+                Nuevas:
+                <strong>${r.nuevas}</strong>
 
-            Impedimentos:
-            <strong>${r.con_impedimento}</strong>
+                |
 
-        </p>
+                Impedimentos:
+                <strong>${r.con_impedimento}</strong>
+
+            </p>
+
+        </div>
 
     `;
 }
