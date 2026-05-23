@@ -1,9 +1,11 @@
-// js/app.js — Lógica principal del frontend
-
 function showSection(section) {
     const app = document.getElementById('app');
 
-    app.innerHTML = '<p>Cargando...</p>';
+    app.innerHTML = `
+        <div class="loading">
+            Cargando...
+        </div>
+    `;
 
     if (section === 'sprints') {
         renderSprints();
@@ -17,8 +19,6 @@ function showSection(section) {
         renderInformes();
     }
 }
-
-// ── SPRINTS ───────────────────────────────────────────────────────────────────
 
 async function renderSprints() {
 
@@ -42,10 +42,11 @@ async function renderSprints() {
 
             <td>
 
-                <button class="btn-danger" onclick="deleteSprint(${s.id})">
-
+                <button
+                    class="btn-danger"
+                    onclick="deleteSprint(${s.id})"
+                >
                     Eliminar
-
                 </button>
 
             </td>
@@ -58,7 +59,15 @@ async function renderSprints() {
 
         <section class="card">
 
-            <h2>Sprints</h2>
+            <div class="section-header">
+
+                <h2>Sprints</h2>
+
+                <p>
+                    Administra los sprints del proyecto
+                </p>
+
+            </div>
 
             <form id="form-sprint">
 
@@ -81,38 +90,43 @@ async function renderSprints() {
                     required
                 />
 
-                <button class="btn-primary" type="submit">
-
+                <button
+                    class="btn-primary"
+                    type="submit"
+                >
                     Agregar Sprint
-
                 </button>
 
             </form>
 
-            <table>
+            <div class="table-container">
 
-                <thead>
+                <table>
 
-                    <tr>
+                    <thead>
 
-                        <th>ID</th>
-                        <th>Nombre</th>
-                        <th>Inicio</th>
-                        <th>Fin</th>
-                        <th>Historias</th>
-                        <th>Acciones</th>
+                        <tr>
 
-                    </tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Inicio</th>
+                            <th>Fin</th>
+                            <th>Historias</th>
+                            <th>Acciones</th>
 
-                </thead>
+                        </tr>
 
-                <tbody>
+                    </thead>
 
-                    ${rows}
+                    <tbody>
 
-                </tbody>
+                        ${rows}
 
-            </table>
+                    </tbody>
+
+                </table>
+
+            </div>
 
         </section>
 
@@ -131,11 +145,7 @@ async function renderSprints() {
             fecha_fin: document.getElementById('sp-fin').value,
         };
 
-        console.log("Sprint enviado:", data);
-
-        const response = await api.createSprint(data);
-
-        console.log("Respuesta API:", response);
+        await api.createSprint(data);
 
         renderSprints();
     });
@@ -152,7 +162,6 @@ async function deleteSprint(id) {
     renderSprints();
 }
 
-// ── HISTORIAS ─────────────────────────────────────────────────────────────────
 
 async function renderHistorias() {
 
@@ -185,7 +194,7 @@ async function renderHistorias() {
 
             <td>${h.sprint_id}</td>
 
-            <td>
+            <td class="actions">
 
                 <select onchange="changeEstado(${h.id}, this.value)">
 
@@ -202,10 +211,11 @@ async function renderHistorias() {
 
                 </select>
 
-                <button class="btn-danger" onclick="deleteHistoria(${h.id})">
-
+                <button
+                    class="btn-danger"
+                    onclick="deleteHistoria(${h.id})"
+                >
                     Eliminar
-
                 </button>
 
             </td>
@@ -224,7 +234,15 @@ async function renderHistorias() {
 
         <section class="card">
 
-            <h2>Historias de Usuario</h2>
+            <div class="section-header">
+
+                <h2>Historias de Usuario</h2>
+
+                <p>
+                    Gestiona las historias y estados del proyecto
+                </p>
+
+            </div>
 
             <form id="form-historia">
 
@@ -268,39 +286,44 @@ async function renderHistorias() {
 
                 </select>
 
-                <button class="btn-primary" type="submit">
-
+                <button
+                    class="btn-primary"
+                    type="submit"
+                >
                     Agregar Historia
-
                 </button>
 
             </form>
 
-            <table>
+            <div class="table-container">
 
-                <thead>
+                <table>
 
-                    <tr>
+                    <thead>
 
-                        <th>ID</th>
-                        <th>Título</th>
-                        <th>Responsable</th>
-                        <th>Estado</th>
-                        <th>Puntos</th>
-                        <th>Sprint</th>
-                        <th>Acciones</th>
+                        <tr>
 
-                    </tr>
+                            <th>ID</th>
+                            <th>Título</th>
+                            <th>Responsable</th>
+                            <th>Estado</th>
+                            <th>Puntos</th>
+                            <th>Sprint</th>
+                            <th>Acciones</th>
 
-                </thead>
+                        </tr>
 
-                <tbody>
+                    </thead>
 
-                    ${rows}
+                    <tbody>
 
-                </tbody>
+                        ${rows}
 
-            </table>
+                    </tbody>
+
+                </table>
+
+            </div>
 
         </section>
 
@@ -327,11 +350,7 @@ async function renderHistorias() {
             sprint_id: parseInt(document.getElementById('h-sprint').value),
         };
 
-        console.log("Historia enviada:", data);
-
-        const response = await api.createHistoria(data);
-
-        console.log("Respuesta API:", response);
+        await api.createHistoria(data);
 
         renderHistorias();
     });
@@ -354,8 +373,6 @@ async function deleteHistoria(id) {
 
     renderHistorias();
 }
-
-// ── INFORMES ──────────────────────────────────────────────────────────────────
 
 async function renderInformes() {
 
@@ -402,77 +419,85 @@ async function renderInformes() {
 
         <section class="card">
 
-            <h2>Informes</h2>
+            <div class="section-header">
 
-            <div class="card">
-
-                <h3>Resumen General</h3>
+                <h2>Informes</h2>
 
                 <p>
-
-                    Total historias:
-                    <strong>${general.total_historias}</strong>
-
-                    |
-
-                    Puntos:
-                    <strong>${general.total_puntos}</strong>
-
+                    Estadísticas generales del proyecto
                 </p>
 
-                <p>
+            </div>
 
-                    Finalizadas:
-                    <strong>${general.finalizadas}</strong>
+            <div class="info-grid">
 
-                    |
+                <div class="mini-card">
 
-                    Activas:
-                    <strong>${general.activas}</strong>
+                    <h3>Total Historias</h3>
 
-                    |
+                    <span>${general.total_historias}</span>
 
-                    Nuevas:
-                    <strong>${general.nuevas}</strong>
+                </div>
 
-                    |
+                <div class="mini-card">
 
-                    Impedimentos:
-                    <strong>${general.con_impedimento}</strong>
+                    <h3>Total Puntos</h3>
 
-                </p>
+                    <span>${general.total_puntos}</span>
+
+                </div>
+
+                <div class="mini-card">
+
+                    <h3>Finalizadas</h3>
+
+                    <span>${general.finalizadas}</span>
+
+                </div>
+
+                <div class="mini-card">
+
+                    <h3>Activas</h3>
+
+                    <span>${general.activas}</span>
+
+                </div>
 
             </div>
 
             <div class="card">
 
-                <h3>Por Responsable</h3>
+                <h3>Reporte por Responsable</h3>
 
-                <table>
+                <div class="table-container">
 
-                    <thead>
+                    <table>
 
-                        <tr>
+                        <thead>
 
-                            <th>Responsable</th>
-                            <th>Total</th>
-                            <th>Puntos</th>
-                            <th>Finalizadas</th>
-                            <th>Activas</th>
-                            <th>Nuevas</th>
-                            <th>Impedimento</th>
+                            <tr>
 
-                        </tr>
+                                <th>Responsable</th>
+                                <th>Total</th>
+                                <th>Puntos</th>
+                                <th>Finalizadas</th>
+                                <th>Activas</th>
+                                <th>Nuevas</th>
+                                <th>Impedimento</th>
 
-                    </thead>
+                            </tr>
 
-                    <tbody>
+                        </thead>
 
-                        ${respoRows}
+                        <tbody>
 
-                    </tbody>
+                            ${respoRows}
 
-                </table>
+                        </tbody>
+
+                    </table>
+
+                </div>
 
             </div>
 
@@ -486,10 +511,11 @@ async function renderInformes() {
 
                 </select>
 
-                <button class="btn-primary" onclick="loadSprintReport()">
-
+                <button
+                    class="btn-primary"
+                    onclick="loadSprintReport()"
+                >
                     Ver informe
-
                 </button>
 
                 <div id="sprint-report"></div>
@@ -511,50 +537,46 @@ async function loadSprintReport() {
 
     div.innerHTML = `
 
-        <div class="card">
+        <div class="mini-report">
 
             <h4>
 
                 ${r.sprint.nombre}
 
-                (${r.sprint.fecha_inicio} → ${r.sprint.fecha_fin})
-
             </h4>
 
             <p>
-
-                Total historias:
-                <strong>${r.total_historias}</strong>
-
-                |
-
-                Puntos:
-                <strong>${r.total_puntos}</strong>
-
+                ${r.sprint.fecha_inicio} → ${r.sprint.fecha_fin}
             </p>
 
             <p>
+                <strong>Total historias:</strong>
+                ${r.total_historias}
+            </p>
 
-                Finalizadas:
-                <strong>${r.finalizadas}</strong>
+            <p>
+                <strong>Puntos:</strong>
+                ${r.total_puntos}
+            </p>
 
-                (${r.puntos_finalizados} pts)
+            <p>
+                <strong>Finalizadas:</strong>
+                ${r.finalizadas}
+            </p>
 
-                |
+            <p>
+                <strong>Activas:</strong>
+                ${r.activas}
+            </p>
 
-                Activas:
-                <strong>${r.activas}</strong>
+            <p>
+                <strong>Nuevas:</strong>
+                ${r.nuevas}
+            </p>
 
-                |
-
-                Nuevas:
-                <strong>${r.nuevas}</strong>
-
-                |
-
-                Impedimentos:
-                <strong>${r.con_impedimento}</strong>
-
+            <p>
+                <strong>Impedimentos:</strong>
+                ${r.con_impedimento}
             </p>
 
         </div>
@@ -562,5 +584,5 @@ async function loadSprintReport() {
     `;
 }
 
-// Carga inicial
+
 showSection('sprints');
